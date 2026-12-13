@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bjvhd48iwd0lx"]
+
+[ext_resource type="Script" uid="uid://duolp8jqbfuk0" path="res://Player.cs" id="1_ots34"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1svla"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ots34"]
+sky_material = SubResource("ProceduralSkyMaterial_1svla")
+
+[sub_resource type="Environment" id="Environment_qn1rc"]
+background_mode = 2
+sky = SubResource("Sky_ots34")
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3ijp6"]
+size = Vector2(30, 30)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_1svla"]
+data = PackedVector3Array(15, 0, 15, -15, 0, 15, 15, 0, -15, -15, 0, 15, -15, 0, -15, 15, 0, -15)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ikrs5"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ots34"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ikrs5"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_ikrs5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ve0sw"]
+albedo_color = Color(0.8887407, 0, 0.25912443, 1)
+
+[node name="Node3D" type="Node3D" unique_id=1822850334]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1828376637]
+environment = SubResource("Environment_qn1rc")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=586896252]
+transform = Transform3D(-0.9912155, -0.10071832, 0.085718006, 0, 0.64811987, 0.7615383, -0.1322564, 0.7548486, -0.6424265, 0, 0, 0)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1417172427]
+transform = Transform3D(1, 0, 0, 0, 0.99999905, 0.0013934299, 0, -0.0013934299, 0.99999905, 0, 0, 0)
+mesh = SubResource("PlaneMesh_3ijp6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1386422104]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1595758979]
+shape = SubResource("ConcavePolygonShape3D_1svla")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=806361422]
+transform = Transform3D(1, 0, 0, 0, 0.99999905, 0.0013934304, 0, -0.0013934304, 0.99999905, -24.089031, 1.0425959, 0.0014527856)
+mesh = SubResource("PlaneMesh_3ijp6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D/MeshInstance3D" unique_id=1885978482]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/MeshInstance3D/StaticBody3D" unique_id=365769957]
+shape = SubResource("ConcavePolygonShape3D_1svla")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1064145481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6086764, 0)
+script = ExtResource("1_ots34")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=887856656]
+mesh = SubResource("CapsuleMesh_ikrs5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1435754226]
+shape = SubResource("CapsuleShape3D_ots34")
+
+[node name="Head" type="Node3D" parent="CharacterBody3D" unique_id=256057553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49156904, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/Head" unique_id=1843683791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86793566, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D/Head" unique_id=726061496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("SphereMesh_ikrs5")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2031427268]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=1571182736]
+offset_right = 185.0
+offset_bottom = 135.0
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=1965155408]
+size = Vector2i(128, 128)
+
+[node name="Camera3D" type="Camera3D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1626772499]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 3, -4.233812)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CanvasLayer/SubViewportContainer/SubViewport/Camera3D" unique_id=1427578322]
+transform = Transform3D(1, 1.3824234e-09, 1.7483462e-07, -1.3824234e-09, -0.99987495, 0.01581308, 1.7483462e-07, -0.01581308, -0.99987495, -0.043601796, 0, -0.8150077)
+mesh = SubResource("QuadMesh_ikrs5")
+surface_material_override/0 = SubResource("StandardMaterial3D_ve0sw")
